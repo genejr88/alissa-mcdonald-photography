@@ -86,6 +86,25 @@ function StepService({ onSelect }) {
           </motion.button>
         ))}
       </div>
+
+      {/* Holiday gift card promo — Square-hosted checkout, opens in a new tab */}
+      <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-lg border border-current/10 bg-white/40 p-7 sm:flex-row sm:items-center">
+        <div>
+          <p className="font-serif text-xl">Give the gift of a session this Christmas</p>
+          <p className="mt-1 text-sm opacity-60">
+            Gift cards are available in any amount and delivered by text or email.
+          </p>
+        </div>
+        <a
+          href="https://app.squareup.com/gift/MLFWNRYCW1Y36/order"
+          target="_blank"
+          rel="noreferrer"
+          className="link-draw shrink-0 text-sm uppercase tracking-[0.12em] opacity-80 hover:opacity-100"
+          style={{ fontFamily: 'var(--font-mono, monospace)' }}
+        >
+          Shop Gift Cards ↗
+        </a>
+      </div>
     </div>
   );
 }
