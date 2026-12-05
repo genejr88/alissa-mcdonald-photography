@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { getServices, getAvailableMonth, getAvailableSlots, createBooking, submitTimeRequest } from '../lib/api';
 import { sunsetLocal } from '../lib/sun';
 import WaxSeal from '../components/WaxSeal';
+import giftCardImg from '../assets/brand/giftcard.jpg';
 
 // Studio location (Trumbull, CT area) — used for golden-hour slot tagging
 const STUDIO = { lat: 41.24, lng: -73.2, tz: 'America/New_York' };
@@ -88,23 +89,32 @@ function StepService({ onSelect }) {
       </div>
 
       {/* Holiday gift card promo — Square-hosted checkout, opens in a new tab */}
-      <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-lg border border-current/10 bg-white/40 p-7 sm:flex-row sm:items-center">
-        <div>
+      <motion.a
+        href="https://app.squareup.com/gift/MLFWNRYCW1Y36/order"
+        target="_blank"
+        rel="noreferrer"
+        whileHover={{ y: -4 }}
+        transition={{ type: 'spring', stiffness: 300, damping: 24 }}
+        className="group mt-8 flex flex-col overflow-hidden rounded-lg border border-current/10 bg-white/40 sm:flex-row sm:items-stretch"
+      >
+        <img
+          src={giftCardImg}
+          alt="Alissa McDonald Photography gift card"
+          className="h-40 w-full object-cover sm:h-auto sm:w-64"
+        />
+        <div className="flex flex-1 flex-col items-start justify-center gap-1 p-7">
           <p className="font-serif text-xl">Give the gift of a session this Christmas</p>
-          <p className="mt-1 text-sm opacity-60">
+          <p className="text-sm opacity-60">
             Gift cards are available in any amount and delivered by text or email.
           </p>
+          <span
+            className="link-draw mt-2 text-sm uppercase tracking-[0.12em] opacity-80 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100"
+            style={{ fontFamily: 'var(--font-mono, monospace)' }}
+          >
+            Shop Gift Cards ↗
+          </span>
         </div>
-        <a
-          href="https://app.squareup.com/gift/MLFWNRYCW1Y36/order"
-          target="_blank"
-          rel="noreferrer"
-          className="link-draw shrink-0 text-sm uppercase tracking-[0.12em] opacity-80 hover:opacity-100"
-          style={{ fontFamily: 'var(--font-mono, monospace)' }}
-        >
-          Shop Gift Cards ↗
-        </a>
-      </div>
+      </motion.a>
     </div>
   );
 }
